@@ -437,8 +437,8 @@ present. Full behaviour: `unity-exporter-cli.md` §11.
 | `bt_status` | — | Exporter readiness: toolkit version, active scene, `pro`, export root, formats, compiling/baking, dev server |
 | `bt_refresh` | `force`=false | `AssetDatabase.Refresh` so rebuilt toolkit libraries reload |
 | `bt_export_level` | `scene`, `filename`, `folder`, `geometryOnly`=**true**, `compileScripts`=false | Export the active (or named — **asset path**, e.g. `Assets/Scenes/Level01.unity`) scene as a game level. `geometryOnly=true` skips the script bundle and web project; `compileScripts=true` still compiles `Assets/**/*.ts` into the bundle |
-| `bt_export_prefab` | `paths` (comma-separated hierarchy paths), `filename`, `folder`, `metadata`=true | Export selected transforms as an asset container (no scene metadata) |
-| `bt_export_animation` | `path`, `filename`, `folder` | Export one animated transform as a `.glb` |
+| `bt_export_prefab` | `paths` (comma-separated: bare name = scene root, `A/B` = exact path from a root, inactive included), `filename`, `folder`, `metadata`=true | Export the named transforms (no `paths`: the selection) as an asset container (no scene metadata). Duplicates export once; a missing, ambiguous or malformed entry fails before anything is written, and the error lists every bad entry with its candidates (all matches, or the nested paths of a name that is not a root) |
+| `bt_export_animation` | `path` (resolved like one `bt_export_prefab` entry), `filename`, `folder` | Export one animated transform as a `.glb` |
 | `bt_build_project` | — | Full `EditorBuildType.Automate` build: scene + TypeScript bundle + web project |
 | `bt_devserver_start` | `port`=0 (keep current) | Start the toolkit dev web server |
 | `bt_devserver_status` | — | Server state, root, ports |
