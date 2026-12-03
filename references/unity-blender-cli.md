@@ -988,6 +988,14 @@ every model built from references, inside or outside any review loop. A render t
 whole-silhouette overlap score both hide the commonest failure: a part that is in the right place but 10–15 % too
 fat, thin, tall or long. Station numbers catch it.
 
+**Model ON the references, never from numbers typed off them.** The mandatory order is: brief (step 0) → scale and
+view agreement (steps 1–2) → **blueprint and trace before any geometry** (steps 3–4) → a blockout of the WHOLE
+silhouette laid on the traced curves → construction → stations plus the **overlay sheet on every pass** (steps
+5–8). Builders who typed shapes as number tables, measured local stations and only looked at close-up crops got the
+overall shape wrong round after round, and left whole regions of the asset (side flanks) unbuilt. The `bt-blender`
+skill makes each step a tool with a gate: `blueprint`, `trace`, `coverage-check`, `overlay-sheet`, and the trace
+stamp that `world-gate` and `measure-stations` check.
+
 0. **Fill in the asset brief before modelling anything.** Write it next to the work (`brief.md`) and keep it
    current; a fresh session reads it instead of re-deriving it:
    - **Dimensions:** length × width × height in metres, each marked *measured* (from which view) or *inferred*.
@@ -1022,12 +1030,24 @@ fat, thin, tall or long. Station numbers catch it.
        return out
    # front height 0.80 vs side 0.86 -> 'height: front 0.800 m vs side 0.860 m (7.0%)'
    ```
-3. **Match a camera to every reference view.** Use an orthographic camera for a straight front, side or top view.
-   For a three-quarter view or a photo, solve the camera from known points or the silhouette. Render your model
-   from that camera at the reference's resolution and framing, and render a flat-colour mask of the part you are
-   measuring.
-4. **Trace the reference's edges on the full-resolution image.** Use a threshold, alpha, or edge detection with
-   a hand-checked result, never a downscaled thumbnail. For a photo, cut the subject out to an alpha matte first.
+3. **Set the references up as a blueprint, and match a camera to every view: mandatory before any geometry.** Each
+   straight view goes in as an image plane in its own view plane at its real scale and position (from its
+   pixels-per-metre and origin pixel), behind the subject, at low opacity, visible only in its own axis-aligned
+   view, with a wire box at the known dimensions: `bt-blender blueprint --spec refs/spec.json --out blueprint.blend`
+   (a build script appends it with `construction_kit.load_blueprint`). Use an orthographic camera for a straight
+   front, side or top view. For a three-quarter view or a photo, solve the camera from known points or the
+   silhouette. Render your model from that camera at the reference's resolution and framing, and render a
+   flat-colour mask of the part you are measuring.
+4. **Trace the reference's edges on the full-resolution image, and build on the traces.** Use a threshold, alpha,
+   or edge detection with a hand-checked result, never a downscaled thumbnail. For a photo, cut the subject out to
+   an alpha matte first. `bt-blender trace --spec refs/spec.json --out refs/traces.json [--curves curves.json]`
+   writes every view's outline in pixels and world metres, plus the design lines you pick (top line, shoulder line,
+   plan edge), paired across views into 3D curves. The blockout, loft stations and cage lines are read from those
+   curves (`construction_kit.load_traces`), never typed, and the parts built on them are stamped
+   (`construction_kit.stamp_traces`); a spec's `"require_traces"` makes `world-gate` and `measure-stations` fail
+   any unstamped part. Block out the WHOLE silhouette on the traces before any detail. When the asset is built as
+   parts, draw each part's region on the whole-asset references and pass `bt-blender coverage-check` first, so no
+   region of any view belongs to no part.
    A cut-out matte also gives a turned part's **width profile** directly: per pixel row, the longest filled run is
    the body's width at that height (handles and gaps fall away), and the half-widths are a lathe profile for
    `profile_spin` (§8.4d):
@@ -1116,6 +1136,13 @@ fat, thin, tall or long. Station numbers catch it.
 
    IoU is a gate on placement and overall scale, reported alongside the stations; it never replaces them (a part
    can be 10–15 % too fat and still score well).
+
+   **Check the whole shape in every view on one sheet, every pass**, before any station or detail work:
+   `bt-blender overlay-sheet --spec refs/spec.json --model asset.blend --out sheet.png` (or `--pair
+   name=reference.png,capture.png` for captures from locked game cameras, perspective included). Each view shows
+   both outlines, the reference-only (missing) and model-only (extra) regions shaded, IoU, and the largest missing
+   region's bounding box and area, so an unbuilt region shows as a big blob instead of hiding outside a close-up
+   crop.
 7. **Write the evidence.** Save a `stations.json` with every station and its grade, plus one image per view with
    the station lines drawn across both the reference and the render, and the gate's IoU per view. Anyone
    re-checking the model, including you next session, reads these numbers instead of re-judging pictures.

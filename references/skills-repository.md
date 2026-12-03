@@ -56,7 +56,7 @@ and some skills ship **additional required asset files** (scripts, references, t
 | [`bt-hero`](https://raw.githubusercontent.com/babylontoolkit/skills/main/skills/bt-hero/SKILL.md) | `/bt-hero` | Create smooth cinematic 3D scrolling hero sections. | `SKILL.md` |
 | [`bt-atlas`](https://raw.githubusercontent.com/babylontoolkit/skills/main/skills/bt-atlas/SKILL.md) | `/bt-atlas` | Generate texture atlas skin variations. | `SKILL.md` **+ `scripts/` (required Python)** |
 | [`bt-unwrap`](https://raw.githubusercontent.com/babylontoolkit/skills/main/skills/bt-unwrap/SKILL.md) | `/bt-unwrap` | Turn a rough AI-generated (or any) 3D model into a clean, web-ready game asset in headless Blender: repair, decimate, orient and scale, new UV layout, bake the source maps, and paint sharp reference views back on — straight and three-quarter, cameras solved from silhouettes, one view per face, the model's own texture kept where images and geometry disagree — so a melted texture comes out crisp. 2048 WebP output (4096 on request), JSON report with acceptance checks for plans. | `SKILL.md` **+ `scripts/` (required Node launcher and Blender Python pipeline)** |
-| [`bt-blender`](https://raw.githubusercontent.com/babylontoolkit/skills/main/skills/bt-blender/SKILL.md) | `/bt-blender` | Model a game asset from scratch in headless Blender — especially from reference images — with professional construction (lofted rounded sections, subdivision cages, bevels), size-and-form station measurements, a world-scale silhouette gate, an in-game-size review render, asset QA and assembly checks, and glTF validation; eleven domain references (hard surface, vehicles, environments, characters, rigging, sculpting and retopology, UV and PBR, Geometry Nodes, procedural generation, engine export, art style) with tested helper modules. | `SKILL.md` **+ `scripts/` (required Blender Python construction kit, domain helper modules, measurement, gate, review, QA and export tools) + `references/` (required: the 11 domain references)** |
+| [`bt-blender`](https://raw.githubusercontent.com/babylontoolkit/skills/main/skills/bt-blender/SKILL.md) | `/bt-blender` | Model a game asset from scratch in headless Blender — especially from reference images, set up as a real-scale blueprint whose traced outlines and design curves the parts are built on (stamped and gated) — with professional construction (lofted rounded sections, subdivision cages, bevels), a parts-coverage check, size-and-form station measurements, a one-sheet overlay of every view's outlines, a world-scale silhouette gate, an in-game-size review render, asset QA and assembly checks, and glTF validation; eleven domain references (hard surface, vehicles, environments, characters, rigging, sculpting and retopology, UV and PBR, Geometry Nodes, procedural generation, engine export, art style) with tested helper modules. | `SKILL.md` **+ `scripts/` (required Blender Python construction kit, domain helper modules, blueprint, trace, coverage, overlay-sheet, measurement, gate, review, QA and export tools) + `references/` (required: the 11 domain references)** |
 | [`bt-optimize`](https://raw.githubusercontent.com/babylontoolkit/skills/main/skills/bt-optimize/SKILL.md) | `/bt-optimize` | Make an exported Unity scene run fast in the browser: profile and account for every draw, then on a copy of the scene (the one scene to export afterwards) unskin rigid skinned meshes, instance repeated props, unfreeze static objects that animate, make repeated deforming characters an instanced VAT crowd, bake practical lights, prune shadow casters that shadow nothing visible, merge static meshes and LOD groups when that saves draws; verify against the source and prove it in Unity, the browser and the game. Its `planning.md` is the playbook bt-spec and bt-plan use to spec or Quick Plan the same work ("create a quick plan to optimize Level01.unity"). | `SKILL.md` **+ `planning.md` + `scripts/` (required C# engines and QA tools)** |
 | [`bt-profile`](https://raw.githubusercontent.com/babylontoolkit/skills/main/skills/bt-profile/SKILL.md) | `/bt-profile` | Find what makes a web game (or any web app) slow: drive it in Chrome through a repeatable scenario, profile every frame and GPU pipeline compile, map the time to your code, find the late stutter after the loading screen lifts (late shader compiles by cause and render pass, first-use downloads, textures and audio decodes), list the fixes with a bt-recon command per subsystem and a Full Spec (`bt-spec`) or Quick Plan (`bt-plan`) command that cites it (or apply them with `--auto-fix`, which always maps the code first with `--recon`), with a live dashboard. | `SKILL.md` **+ `scripts/` and `templates/` (required Node tools and scenario templates)** |
 
@@ -173,9 +173,12 @@ skills/
 │       ├── validate_gltf.mjs
 │       └── blender/
 │           ├── assembly_check.py
+│           ├── blueprint.py
 │           ├── character_blockout.py
 │           ├── construction_kit.py
+│           ├── coverage_check.py
 │           ├── environment_kit.py
+│           ├── evidence_sheet.py
 │           ├── export_asset.py
 │           ├── geometry_nodes_builders.py
 │           ├── hard_surface_panels.py
@@ -184,14 +187,17 @@ skills/
 │           ├── materials_pbr.py
 │           ├── measure_stations.py
 │           ├── ortho_views.py
+│           ├── overlay_sheet.py
 │           ├── procedural_game_ready.py
 │           ├── procedural_generators.py
 │           ├── qa_check.py
+│           ├── reference_traces.py
 │           ├── retopology_tools.py
 │           ├── review_render.py
 │           ├── rigging_tools.py
 │           ├── style_palette.py
 │           ├── tool_common.py
+│           ├── trace.py
 │           ├── uv_layout.py
 │           ├── vehicle_parts.py
 │           ├── view_consistency.py
@@ -276,9 +282,12 @@ skills/
 - `bt-blender/scripts/bt-blender.mjs`
 - `bt-blender/scripts/validate_gltf.mjs`
 - `bt-blender/scripts/blender/assembly_check.py`
+- `bt-blender/scripts/blender/blueprint.py`
 - `bt-blender/scripts/blender/character_blockout.py`
 - `bt-blender/scripts/blender/construction_kit.py`
+- `bt-blender/scripts/blender/coverage_check.py`
 - `bt-blender/scripts/blender/environment_kit.py`
+- `bt-blender/scripts/blender/evidence_sheet.py`
 - `bt-blender/scripts/blender/export_asset.py`
 - `bt-blender/scripts/blender/geometry_nodes_builders.py`
 - `bt-blender/scripts/blender/hard_surface_panels.py`
@@ -287,14 +296,17 @@ skills/
 - `bt-blender/scripts/blender/materials_pbr.py`
 - `bt-blender/scripts/blender/measure_stations.py`
 - `bt-blender/scripts/blender/ortho_views.py`
+- `bt-blender/scripts/blender/overlay_sheet.py`
 - `bt-blender/scripts/blender/procedural_game_ready.py`
 - `bt-blender/scripts/blender/procedural_generators.py`
 - `bt-blender/scripts/blender/qa_check.py`
+- `bt-blender/scripts/blender/reference_traces.py`
 - `bt-blender/scripts/blender/retopology_tools.py`
 - `bt-blender/scripts/blender/review_render.py`
 - `bt-blender/scripts/blender/rigging_tools.py`
 - `bt-blender/scripts/blender/style_palette.py`
 - `bt-blender/scripts/blender/tool_common.py`
+- `bt-blender/scripts/blender/trace.py`
 - `bt-blender/scripts/blender/uv_layout.py`
 - `bt-blender/scripts/blender/vehicle_parts.py`
 - `bt-blender/scripts/blender/view_consistency.py`

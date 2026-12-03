@@ -88,6 +88,12 @@ You have eyes at **both** ends of the pipeline:
 So **"I can't tell whether it looks right"** is never true. Take the shot, look at it, judge it honestly, fix
 what is wrong, take another. Iterate until it matches the goal, then report with the images.
 
+**Judge the whole before the parts.** Before you report a visual result, or call it a match, compare it against
+**every** reference view's whole silhouette: the outline laid over each reference view, not close-ups, crops or a
+subset of views (for a modelled asset, the `bt-blender` skill's `overlay-sheet`, which gives each view's IoU and
+largest missing and extra regions). Write down what each view shows. A wrong overall shape hides easily behind good
+close-ups and two flattering angles.
+
 ### The asking rule
 
 **Ask the user almost never.** Stopping to ask is the expensive failure mode: it burns the user's turn, and
@@ -128,6 +134,21 @@ handle that exact situation, then rebuild the part with their technique. Write w
 short note beside the work (for example `research/<part>-<topic>.md`), and name the technique you adopted in your
 report. Guessing a third variation of the same approach is the failure this rule exists to prevent.
 
+**Research accumulates; it never replaces.** Each note's adopted techniques become numbered rules in one ledger
+beside the notes (for example `research/ADOPTED.md`: rule, source note, sources, date, the parts it governs). A new
+note adds or amends rules. A rule leaves only by a dated amendment that gives the reason and the evidence. A rebuild
+or "start over" keeps the ledger: it throws away the build, never the method. Every brief for the work quotes the
+rules that govern it.
+
+**Modelling from reference images starts from the professional base method:** a blueprint setup (references
+registered to scale behind the model), traced outlines, and the whole silhouette first, checked on an overlay in
+every view before any detail. Use the `bt-blender` skill's `blueprint`, `trace` and `overlay-sheet`. Later research
+refines this method; it never drops it.
+
+**The user's words reach every subagent verbatim.** Record each direction the user gives, word for word and
+dated, the moment it arrives and before acting on it. Every subagent brief carries all of them in the user's exact
+words, never your paraphrase or summary. A paraphrase is where directions get lost.
+
 ### Phrases that mean you stopped too early
 
 If one of these is forming in your reply, delete it and do the thing instead.
@@ -149,6 +170,8 @@ If one of these is forming in your reply, delete it and do the thing instead.
 A task is done when the *result exists and you have verified it* — not when you have described what would
 produce it. For a level, done means: authored in Unity → exported → built → served → loaded in a real browser
 → screenshotted at both ends → console clean → reported to the user **with the images and the actual state**.
+Anything judged against reference images is done only when its whole silhouette matches **every** reference view,
+checked on an overlay of each view (*The loop is closed*, above), before any close-up counts.
 Build a level in large Unity passes and run that browser check **at milestones** (the first round, after each
 major pass, at the end), not after every edit — `unity-authoring-recipes.md` §21.
 
