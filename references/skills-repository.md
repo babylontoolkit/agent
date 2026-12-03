@@ -6,7 +6,7 @@
 >    never just its `SKILL.md`. Some skills fail at runtime without their assets.
 > 2. **INSTALL GLOBALLY BY DEFAULT, INTO BOTH LOCATIONS.** Always prefer the GLOBAL
 >    (per-user home) locations unless the user explicitly asks to install into the
->    project. You MUST install **ALL 15 SKILLS** into **BOTH** of these directories —
+>    project. You MUST install **ALL 16 SKILLS** into **BOTH** of these directories —
 >    never just one:
 >    - `~/.claude/skills/` — Claude Code
 >    - `~/.agents/skills/` — cross-agent standard read by VS Code / GitHub Copilot,
@@ -56,6 +56,7 @@ and some skills ship **additional required asset files** (scripts, references, t
 | [`bt-hero`](https://raw.githubusercontent.com/babylontoolkit/skills/main/skills/bt-hero/SKILL.md) | `/bt-hero` | Create smooth cinematic 3D scrolling hero sections. | `SKILL.md` |
 | [`bt-atlas`](https://raw.githubusercontent.com/babylontoolkit/skills/main/skills/bt-atlas/SKILL.md) | `/bt-atlas` | Generate texture atlas skin variations. | `SKILL.md` **+ `scripts/` (required Python)** |
 | [`bt-unwrap`](https://raw.githubusercontent.com/babylontoolkit/skills/main/skills/bt-unwrap/SKILL.md) | `/bt-unwrap` | Turn a rough AI-generated (or any) 3D model into a clean, web-ready game asset in headless Blender: repair, decimate, orient and scale, new UV layout, bake the source maps, and paint sharp reference views back on — straight and three-quarter, cameras solved from silhouettes, one view per face, the model's own texture kept where images and geometry disagree — so a melted texture comes out crisp. 2048 WebP output (4096 on request), JSON report with acceptance checks for plans. | `SKILL.md` **+ `scripts/` (required Node launcher and Blender Python pipeline)** |
+| [`bt-blender`](https://raw.githubusercontent.com/babylontoolkit/skills/main/skills/bt-blender/SKILL.md) | `/bt-blender` | Model a game asset from scratch in headless Blender — especially from reference images — with professional construction (lofted rounded sections, subdivision cages, bevels), size-and-form station measurements, a world-scale silhouette gate, an in-game-size review render, asset QA and assembly checks, and glTF validation; eleven domain references (hard surface, vehicles, environments, characters, rigging, sculpting and retopology, UV and PBR, Geometry Nodes, procedural generation, engine export, art style) with tested helper modules. | `SKILL.md` **+ `scripts/` (required Blender Python construction kit, domain helper modules, measurement, gate, review, QA and export tools) + `references/` (required: the 11 domain references)** |
 | [`bt-optimize`](https://raw.githubusercontent.com/babylontoolkit/skills/main/skills/bt-optimize/SKILL.md) | `/bt-optimize` | Make an exported Unity scene run fast in the browser: profile and account for every draw, then on a copy of the scene (the one scene to export afterwards) unskin rigid skinned meshes, instance repeated props, unfreeze static objects that animate, make repeated deforming characters an instanced VAT crowd, bake practical lights, prune shadow casters that shadow nothing visible, merge static meshes and LOD groups when that saves draws; verify against the source and prove it in Unity, the browser and the game. Its `planning.md` is the playbook bt-spec and bt-plan use to spec or Quick Plan the same work ("create a quick plan to optimize Level01.unity"). | `SKILL.md` **+ `planning.md` + `scripts/` (required C# engines and QA tools)** |
 | [`bt-profile`](https://raw.githubusercontent.com/babylontoolkit/skills/main/skills/bt-profile/SKILL.md) | `/bt-profile` | Find what makes a web game (or any web app) slow: drive it in Chrome through a repeatable scenario, profile every frame and GPU pipeline compile, map the time to your code, find the late stutter after the loading screen lifts (late shader compiles by cause and render pass, first-use downloads, textures and audio decodes), list the fixes with a bt-recon command per subsystem and a Full Spec (`bt-spec`) or Quick Plan (`bt-plan`) command that cites it (or apply them with `--auto-fix`, which always maps the code first with `--recon`), with a live dashboard. | `SKILL.md` **+ `scripts/` and `templates/` (required Node tools and scenario templates)** |
 
@@ -152,6 +153,49 @@ skills/
 │           ├── texture_bake.py
 │           ├── texture_compose.py
 │           └── uv_layout.py
+├── bt-blender/
+│   ├── SKILL.md
+│   ├── THIRD_PARTY_NOTICES.md
+│   ├── references/
+│   │   ├── art-style-and-genre.md
+│   │   ├── characters-and-creatures.md
+│   │   ├── environments.md
+│   │   ├── game-engine-export.md
+│   │   ├── geometry-nodes.md
+│   │   ├── hard-surface.md
+│   │   ├── procedural-generation.md
+│   │   ├── rigging-and-animation.md
+│   │   ├── sculpting-and-retopology.md
+│   │   ├── uv-and-pbr-materials.md
+│   │   └── vehicles.md
+│   └── scripts/
+│       ├── bt-blender.mjs
+│       ├── validate_gltf.mjs
+│       └── blender/
+│           ├── assembly_check.py
+│           ├── character_blockout.py
+│           ├── construction_kit.py
+│           ├── environment_kit.py
+│           ├── export_asset.py
+│           ├── geometry_nodes_builders.py
+│           ├── hard_surface_panels.py
+│           ├── hard_surface_trims.py
+│           ├── image_measure.py
+│           ├── materials_pbr.py
+│           ├── measure_stations.py
+│           ├── ortho_views.py
+│           ├── procedural_game_ready.py
+│           ├── procedural_generators.py
+│           ├── qa_check.py
+│           ├── retopology_tools.py
+│           ├── review_render.py
+│           ├── rigging_tools.py
+│           ├── style_palette.py
+│           ├── tool_common.py
+│           ├── uv_layout.py
+│           ├── vehicle_parts.py
+│           ├── view_consistency.py
+│           └── world_gate.py
 ├── bt-optimize/
 │   ├── SKILL.md
 │   ├── planning.md
@@ -213,6 +257,50 @@ skills/
 - `bt-unwrap/scripts/blender/uv_layout.py`
 
 > `bt-unwrap` runs inside Blender (4.2+) through its Node launcher and uses Blender's bundled numpy — nothing to install.
+
+`bt-blender` **will not run** unless all of these are present in the installed folder:
+
+- `bt-blender/SKILL.md`
+- `bt-blender/THIRD_PARTY_NOTICES.md`
+- `bt-blender/references/art-style-and-genre.md`
+- `bt-blender/references/characters-and-creatures.md`
+- `bt-blender/references/environments.md`
+- `bt-blender/references/game-engine-export.md`
+- `bt-blender/references/geometry-nodes.md`
+- `bt-blender/references/hard-surface.md`
+- `bt-blender/references/procedural-generation.md`
+- `bt-blender/references/rigging-and-animation.md`
+- `bt-blender/references/sculpting-and-retopology.md`
+- `bt-blender/references/uv-and-pbr-materials.md`
+- `bt-blender/references/vehicles.md`
+- `bt-blender/scripts/bt-blender.mjs`
+- `bt-blender/scripts/validate_gltf.mjs`
+- `bt-blender/scripts/blender/assembly_check.py`
+- `bt-blender/scripts/blender/character_blockout.py`
+- `bt-blender/scripts/blender/construction_kit.py`
+- `bt-blender/scripts/blender/environment_kit.py`
+- `bt-blender/scripts/blender/export_asset.py`
+- `bt-blender/scripts/blender/geometry_nodes_builders.py`
+- `bt-blender/scripts/blender/hard_surface_panels.py`
+- `bt-blender/scripts/blender/hard_surface_trims.py`
+- `bt-blender/scripts/blender/image_measure.py`
+- `bt-blender/scripts/blender/materials_pbr.py`
+- `bt-blender/scripts/blender/measure_stations.py`
+- `bt-blender/scripts/blender/ortho_views.py`
+- `bt-blender/scripts/blender/procedural_game_ready.py`
+- `bt-blender/scripts/blender/procedural_generators.py`
+- `bt-blender/scripts/blender/qa_check.py`
+- `bt-blender/scripts/blender/retopology_tools.py`
+- `bt-blender/scripts/blender/review_render.py`
+- `bt-blender/scripts/blender/rigging_tools.py`
+- `bt-blender/scripts/blender/style_palette.py`
+- `bt-blender/scripts/blender/tool_common.py`
+- `bt-blender/scripts/blender/uv_layout.py`
+- `bt-blender/scripts/blender/vehicle_parts.py`
+- `bt-blender/scripts/blender/view_consistency.py`
+- `bt-blender/scripts/blender/world_gate.py`
+
+> `bt-blender` runs its scripts inside headless Blender 5.x (verified on 5.3.0) with `--python` and uses Blender's bundled numpy — nothing to install. The scripts import each other, so copy the whole `scripts/blender/` folder, and the whole `references/` folder the skill routes to.
 
 `bt-design` **will not have its 3D scroll-hero template available** unless all of these are also present:
 
@@ -278,7 +366,7 @@ skills/
 All other skills (`bt-spec`, `bt-plan`, `bt-recon`, `bt-convert`, `bt-copycat`, `bt-landing`,
 `bt-prototype`, `bt-hero`) are `SKILL.md`-only.
 
-> **THERE ARE 15 SKILLS TOTAL.** ALL 15 must be installed into EVERY target location.
+> **THERE ARE 16 SKILLS TOTAL.** ALL 16 must be installed into EVERY target location.
 > A partial install is a FAILED install.
 
 ## Installation
@@ -335,7 +423,7 @@ the appropriate global or local project location.
 - If you **cannot prompt** (non-interactive or autonomous run), **default to the Recommended global install method below (clone-and-copy into the per-user home directory)** and tell the user which method was used.
 
 **However you install, you MUST end with the [Post-Install Verification](#post-install-verification) step below.**
-An install that reports success but is missing `bt-atlas/scripts/`, `bt-unwrap/scripts/`, `bt-design/references/` / `bt-design/templates/`, `bt-execute/templates/` + `bt-execute/scripts/`, `bt-gauntlet/references/`, `bt-optimize/scripts/` or `bt-profile/scripts/` + `bt-profile/templates/` is a FAILED install — go back and copy the missing files.
+An install that reports success but is missing `bt-atlas/scripts/`, `bt-unwrap/scripts/`, `bt-blender/scripts/` + `bt-blender/references/`, `bt-design/references/` / `bt-design/templates/`, `bt-execute/templates/` + `bt-execute/scripts/`, `bt-gauntlet/references/`, `bt-optimize/scripts/` or `bt-profile/scripts/` + `bt-profile/templates/` is a FAILED install — go back and copy the missing files.
 
 ### Recommended install method: clone the whole repo, copy whole folders (GLOBAL by default)
 
@@ -604,8 +692,8 @@ list to the actual target locations (GLOBAL paths shown by default; use the proj
 MISSING=""
 # Edit this list to EVERY location you installed to (GLOBAL paths shown; works in bash and zsh):
 for dir in ~/.claude/skills ~/.agents/skills; do
-  # ALL 15 skills must exist in EVERY location.
-  for skill in bt-spec bt-plan bt-execute bt-recon bt-convert bt-copycat bt-landing bt-prototype bt-design bt-hero bt-atlas bt-unwrap bt-gauntlet bt-optimize bt-profile; do
+  # ALL 16 skills must exist in EVERY location.
+  for skill in bt-spec bt-plan bt-execute bt-recon bt-convert bt-copycat bt-landing bt-prototype bt-design bt-hero bt-atlas bt-unwrap bt-blender bt-gauntlet bt-optimize bt-profile; do
     [ -f "$dir/$skill/SKILL.md" ] || MISSING="$MISSING $dir/$skill/SKILL.md"
   done
   for f in composite_skin.py preview.py uv_island_mask.py requirements.txt; do
@@ -613,6 +701,9 @@ for dir in ~/.claude/skills ~/.agents/skills; do
   done
   for f in scripts/bt-unwrap.mjs scripts/blender/bt_unwrap.py scripts/blender/image_utils.py scripts/blender/mesh_tools.py scripts/blender/model_io.py scripts/blender/previews.py scripts/blender/rasterizer.py scripts/blender/reference_views.py scripts/blender/reference_warp.py scripts/blender/texture_bake.py scripts/blender/texture_compose.py scripts/blender/uv_layout.py; do
     [ -f "$dir/bt-unwrap/$f" ] || MISSING="$MISSING $dir/bt-unwrap/$f"
+  done
+  for f in references/art-style-and-genre.md references/characters-and-creatures.md references/environments.md references/game-engine-export.md references/geometry-nodes.md references/hard-surface.md references/procedural-generation.md references/rigging-and-animation.md references/sculpting-and-retopology.md references/uv-and-pbr-materials.md references/vehicles.md scripts/bt-blender.mjs scripts/validate_gltf.mjs scripts/blender/assembly_check.py scripts/blender/character_blockout.py scripts/blender/construction_kit.py scripts/blender/environment_kit.py scripts/blender/export_asset.py scripts/blender/geometry_nodes_builders.py scripts/blender/hard_surface_panels.py scripts/blender/hard_surface_trims.py scripts/blender/image_measure.py scripts/blender/materials_pbr.py scripts/blender/measure_stations.py scripts/blender/ortho_views.py scripts/blender/procedural_game_ready.py scripts/blender/procedural_generators.py scripts/blender/qa_check.py scripts/blender/retopology_tools.py scripts/blender/review_render.py scripts/blender/rigging_tools.py scripts/blender/style_palette.py scripts/blender/tool_common.py scripts/blender/uv_layout.py scripts/blender/vehicle_parts.py scripts/blender/view_consistency.py scripts/blender/world_gate.py; do
+    [ -f "$dir/bt-blender/$f" ] || MISSING="$MISSING $dir/bt-blender/$f"
   done
   for f in references/3d-hero-docs.md references/3d-hero-scroll.md templates/3d-hero-scroll/HeroScroll.tsx templates/3d-hero-scroll/hero-scroll.css templates/3d-hero-scroll/hero-scroll.d.ts templates/3d-hero-scroll/hero-scroll.html templates/3d-hero-scroll/hero-scroll.js; do
     [ -f "$dir/bt-design/$f" ] || MISSING="$MISSING $dir/bt-design/$f"
@@ -653,8 +744,8 @@ $missing = @()
 # Edit this list to EVERY location you installed to (GLOBAL paths shown):
 $dirs = @("$env:USERPROFILE\.claude\skills", "$env:USERPROFILE\.agents\skills")
 foreach ($dir in $dirs) {
-  # ALL 15 skills must exist in EVERY location.
-  foreach ($skill in "bt-spec","bt-plan","bt-execute","bt-recon","bt-convert","bt-copycat","bt-landing","bt-prototype","bt-design","bt-hero","bt-atlas","bt-unwrap","bt-gauntlet","bt-optimize","bt-profile") {
+  # ALL 16 skills must exist in EVERY location.
+  foreach ($skill in "bt-spec","bt-plan","bt-execute","bt-recon","bt-convert","bt-copycat","bt-landing","bt-prototype","bt-design","bt-hero","bt-atlas","bt-unwrap","bt-blender","bt-gauntlet","bt-optimize","bt-profile") {
     if (-not (Test-Path "$dir\$skill\SKILL.md")) { $missing += "$dir\$skill\SKILL.md" }
   }
   foreach ($f in "composite_skin.py","preview.py","uv_island_mask.py","requirements.txt") {
@@ -662,6 +753,9 @@ foreach ($dir in $dirs) {
   }
   foreach ($f in "scripts\bt-unwrap.mjs","scripts\blender\bt_unwrap.py","scripts\blender\image_utils.py","scripts\blender\mesh_tools.py","scripts\blender\model_io.py","scripts\blender\previews.py","scripts\blender\rasterizer.py","scripts\blender\reference_views.py","scripts\blender\reference_warp.py","scripts\blender\texture_bake.py","scripts\blender\texture_compose.py","scripts\blender\uv_layout.py") {
     if (-not (Test-Path "$dir\bt-unwrap\$f")) { $missing += "$dir\bt-unwrap\$f" }
+  }
+  foreach ($f in "references\art-style-and-genre.md","references\characters-and-creatures.md","references\environments.md","references\game-engine-export.md","references\geometry-nodes.md","references\hard-surface.md","references\procedural-generation.md","references\rigging-and-animation.md","references\sculpting-and-retopology.md","references\uv-and-pbr-materials.md","references\vehicles.md","scripts\bt-blender.mjs","scripts\validate_gltf.mjs","scripts\blender\assembly_check.py","scripts\blender\character_blockout.py","scripts\blender\construction_kit.py","scripts\blender\environment_kit.py","scripts\blender\export_asset.py","scripts\blender\geometry_nodes_builders.py","scripts\blender\hard_surface_panels.py","scripts\blender\hard_surface_trims.py","scripts\blender\image_measure.py","scripts\blender\materials_pbr.py","scripts\blender\measure_stations.py","scripts\blender\ortho_views.py","scripts\blender\procedural_game_ready.py","scripts\blender\procedural_generators.py","scripts\blender\qa_check.py","scripts\blender\retopology_tools.py","scripts\blender\review_render.py","scripts\blender\rigging_tools.py","scripts\blender\style_palette.py","scripts\blender\tool_common.py","scripts\blender\uv_layout.py","scripts\blender\vehicle_parts.py","scripts\blender\view_consistency.py","scripts\blender\world_gate.py") {
+    if (-not (Test-Path "$dir\bt-blender\$f")) { $missing += "$dir\bt-blender\$f" }
   }
   foreach ($f in "references\3d-hero-docs.md","references\3d-hero-scroll.md","templates\3d-hero-scroll\HeroScroll.tsx","templates\3d-hero-scroll\hero-scroll.css","templates\3d-hero-scroll\hero-scroll.d.ts","templates\3d-hero-scroll\hero-scroll.html","templates\3d-hero-scroll\hero-scroll.js") {
     if (-not (Test-Path "$dir\bt-design\$f")) { $missing += "$dir\bt-design\$f" }
@@ -799,7 +893,7 @@ Where each tool looks for PROJECT-LOCAL skills (only when the user explicitly re
 > for everything else (Codex, Copilot, Gemini CLI, Antigravity). By default use the
 > GLOBAL (per-user home) locations; use the project-local locations only when the user
 > explicitly asks for a project install. Copy **whole folders** into each — the
-> `bt-atlas/scripts/`, `bt-unwrap/scripts/`, `bt-design/references/` + `bt-design/templates/`, `bt-execute/templates/` + `bt-execute/scripts/`,
+> `bt-atlas/scripts/`, `bt-unwrap/scripts/`, `bt-blender/scripts/` + `bt-blender/references/`, `bt-design/references/` + `bt-design/templates/`, `bt-execute/templates/` + `bt-execute/scripts/`,
 > `bt-gauntlet/references/`, `bt-optimize/scripts/` and `bt-profile/scripts/` + `bt-profile/templates/` assets must be present in every location.
 
 ---
