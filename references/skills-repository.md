@@ -198,6 +198,7 @@ skills/
 │           ├── style_palette.py
 │           ├── tool_common.py
 │           ├── trace.py
+│           ├── trace_adherence.py
 │           ├── uv_layout.py
 │           ├── vehicle_parts.py
 │           ├── view_consistency.py
@@ -307,6 +308,7 @@ skills/
 - `bt-blender/scripts/blender/style_palette.py`
 - `bt-blender/scripts/blender/tool_common.py`
 - `bt-blender/scripts/blender/trace.py`
+- `bt-blender/scripts/blender/trace_adherence.py`
 - `bt-blender/scripts/blender/uv_layout.py`
 - `bt-blender/scripts/blender/vehicle_parts.py`
 - `bt-blender/scripts/blender/view_consistency.py`

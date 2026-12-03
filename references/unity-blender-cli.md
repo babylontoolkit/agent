@@ -994,7 +994,8 @@ silhouette laid on the traced curves → construction → stations plus the **ov
 5–8). Builders who typed shapes as number tables, measured local stations and only looked at close-up crops got the
 overall shape wrong round after round, and left whole regions of the asset (side flanks) unbuilt. The `bt-blender`
 skill makes each step a tool with a gate: `blueprint`, `trace`, `coverage-check`, `overlay-sheet`, and the trace
-stamp that `world-gate` and `measure-stations` check.
+gate that `world-gate` and `measure-stations` run (the stamp, and `trace-adherence`: the geometry measured against
+the traces).
 
 0. **Fill in the asset brief before modelling anything.** Write it next to the work (`brief.md`) and keep it
    current; a fresh session reads it instead of re-deriving it:
@@ -1044,8 +1045,11 @@ stamp that `world-gate` and `measure-stations` check.
    writes every view's outline in pixels and world metres, plus the design lines you pick (top line, shoulder line,
    plan edge), paired across views into 3D curves. The blockout, loft stations and cage lines are read from those
    curves (`construction_kit.load_traces`), never typed, and the parts built on them are stamped
-   (`construction_kit.stamp_traces`); a spec's `"require_traces"` makes `world-gate` and `measure-stations` fail
-   any unstamped part. Block out the WHOLE silhouette on the traces before any detail. When the asset is built as
+   (`construction_kit.stamp_traces(parts, path, curves_used=traces.accessed_curves)`); a spec's
+   `"require_traces"` makes `world-gate` and `measure-stations` fail any unstamped part, and any stamped part whose
+   geometry leaves the traced outlines or the curves its `"trace_adherence"` lists (`bt-blender trace-adherence`).
+   The stamp is written only by the build code from the traces it read; a gate refusal is never answered by
+   stamping: fix the build. Block out the WHOLE silhouette on the traces before any detail. When the asset is built as
    parts, draw each part's region on the whole-asset references and pass `bt-blender coverage-check` first, so no
    region of any view belongs to no part.
    A cut-out matte also gives a turned part's **width profile** directly: per pixel row, the longest filled run is
