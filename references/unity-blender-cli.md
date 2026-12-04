@@ -13,7 +13,8 @@ producing a **new model** (new GUID, importer settings reset).
 geometry, procedural generation with Geometry Nodes, materials and baking, animation, simulation, format
 conversion, batch processing — on files anywhere on disk, in or out of a Unity project. If it can be
 expressed in `bpy`, it is in scope (**§8.4**). That includes modelling a game asset from scratch from reference
-images, measured against them (**§8.4b**) and built with professional hard-surface techniques (**§8.4d**, and the
+images, as a standard build or measured against them in a parity build (**§8.4b**), and built with professional
+hard-surface techniques (**§8.4d**, and the
 `bt-blender` skill).
 
 ### YOU drive Blender. The user does not.
@@ -33,7 +34,7 @@ by scripting it:
 | Simulate cloth, rigidbodies and particles, then bake to geometry/animation | §8.4 |
 | Convert and batch-process FBX / glTF / GLB / OBJ / USD / Alembic in any direction | §3, §5, §8.4 |
 | **Render** with Cycles/EEVEE — turntables, thumbnails, look-dev frames you then open and judge | §8.4 |
-| Model from reference images, measured against them at stations: width, height and thickness along the part, view by view — with an asset brief first, a world-scale silhouette gate and a review render at the asset's in-game pixel height | §8.4b |
+| Model from reference images: a standard build read from traced outlines and checked on an overlay sheet, or a parity build measured against them at stations: width, height and thickness along the part, view by view — with an asset brief first, a world-scale silhouette gate and a review render at the asset's in-game pixel height | §8.4b |
 | Research the professional technique when unsure, or when a flaw survives a fix round, and rebuild with it | §8.4c |
 | **Build professional hard-surface forms** — lofted rounded sections, subdivision cages with calibrated holding loops, radius-true bevels, clean booleans, smooth shading with sharp design lines only | §8.4d |
 | **Work in any asset domain** with tested recipes and helpers — hard surface, vehicles, modular environments and terrain, characters and creatures, rigging and animation, sculpting and retopology, UVs and PBR bakes, Geometry Nodes scatter and instancing, procedural variants, engine export, art style | §8.4e |
@@ -982,13 +983,29 @@ rewritten, with the measured rows re-verified on 5.3.0.
 
 ### 8.4b Modelling from reference images — measure, never eyeball
 
-Whenever you model from reference images (front, side, top, three-quarter views, photos, concept sheets, a
-blueprint), **measure the model against the references at stations; never judge the shape by eye.** This applies to
-every model built from references, inside or outside any review loop. A render that "looks about right" and a
+**Two tiers. Pick one before you start, and do not drift between them.**
+
+| | Standard build (the default) | Parity build |
+|---|---|---|
+| When | any model built from references, unless parity is asked for | the user asks for parity with the references (`/bt-blender build … --parity`, "match it exactly", "1:1"), a spec or plan whose proof is parity, every `bt-gauntlet` job |
+| The references are | a guide: the asset reads as the reference, at the right size | the acceptance test |
+| Steps of this section | a short brief (step 0), the scale (step 1), registered views and traced outlines (steps 3–4, outlines only), the whole silhouette first, the overlay sheet (step 6) after the primary masses and at the end, the game-size review (step 10) | every step, on every pass |
+| Stops | when it reads right, or after two correction passes, reporting what still differs | when no station is WRONG and every gate passes |
+
+A standard build still never types sizes off a picture: widths, heights and lengths are read from the traced
+outlines. What it leaves out is the measuring loop: the view-agreement gate (step 2), the blueprint file, design
+curves and trace stamps, the parts-coverage check, stations and corner radii (step 5), the world-scale gate, and the
+evidence and grade-and-iterate loop (steps 7–9). The `bt-blender` skill's `SKILL.md` is the standard workflow; its
+`references/parity.md` is the parity workflow. **The rest of this section describes the parity build.**
+
+In a parity build, whatever the references are (front, side, top, three-quarter views, photos, concept sheets, a
+blueprint), **measure the model against the references at stations; never judge the shape by eye.** This applies
+inside or outside any review loop. A render that "looks about right" and a
 whole-silhouette overlap score both hide the commonest failure: a part that is in the right place but 10–15 % too
 fat, thin, tall or long. Station numbers catch it.
 
-**Model ON the references, never from numbers typed off them.** The mandatory order is: brief (step 0) → scale and
+**Model ON the references, never from numbers typed off them** (both tiers). The mandatory order of a parity build
+is: brief (step 0) → scale and
 view agreement (steps 1–2) → **blueprint and trace before any geometry** (steps 3–4) → a blockout of the WHOLE
 silhouette laid on the traced curves → construction → stations plus the **overlay sheet on every pass** (steps
 5–8). Builders who typed shapes as number tables, measured local stations and only looked at close-up crops got the
@@ -1205,6 +1222,10 @@ rounded.
   with that technique** instead of adjusting the old one. Record which technique you used and why.
 - Research informs, the references decide: the technique is adopted only if the station measurements (§8.4b) then
   show the shape matching.
+- **In a standard build** (§8.4b) the `bt-blender` domain reference for the asset is the first source: use its
+  recipe. Search the web only when it has no recipe for the form, or when the same flaw is still there after a
+  correction pass, and record the adopted technique in one line of the asset brief. The research note and the
+  ledger are for parity builds and gauntlets.
 
 ### 8.4d Hard-surface construction kit — professional forms for game assets
 
@@ -1435,6 +1456,9 @@ repeat this guide; load the one that matches the asset.
 | `procedural-generation.md` | Seeded rocks, buildings, trees and tracks, variation sets, game-ready LODs and colliders |
 | `game-engine-export.md` | The FBX and glTF option tables, LOD and collider naming, validation, engine symptoms |
 | `art-style-and-genre.md` | Shape language, proportion, palette-atlas low poly, value checks, reading at play size |
+
+One more file is not a domain: `parity.md`, the parity build's workflow (§8.4b), loaded only for `--parity` or
+the `measure` verb.
 
 ### 8.5 What Blender cannot do for the Toolkit
 
